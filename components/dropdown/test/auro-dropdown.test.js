@@ -2730,6 +2730,33 @@ function runFullTest(mobileView) {
       await expect(el.shadowRoot.querySelector("#trigger").getAttribute("tabindex"),).to.equal("0");
     });
 
+    it("should remove the trigger from the tab order while disabled and restore it when re-enabled", async () => {
+      const el = await fixture(html`
+        <auro-dropdown chevron disabled .a11yRole="${'combobox'}">
+          <span slot="label"> label text </span>
+          <span slot="trigger">Trigger</span>
+        </auro-dropdown>
+      `);
+      const trigger = el.shadowRoot.querySelector("#trigger");
+
+      expect(trigger.hasAttribute("tabindex")).to.be.false;
+      expect(trigger.hasAttribute("role")).to.be.false;
+      expect(trigger.getAttribute("aria-disabled")).to.equal("true");
+
+      el.disabled = false;
+      await elementUpdated(el);
+
+      expect(trigger.getAttribute("tabindex")).to.equal("0");
+      expect(trigger.getAttribute("role")).to.equal("combobox");
+      expect(trigger.hasAttribute("aria-disabled")).to.be.false;
+
+      el.disabled = true;
+      await elementUpdated(el);
+
+      expect(trigger.hasAttribute("tabindex")).to.be.false;
+      expect(trigger.hasAttribute("role")).to.be.false;
+    });
+
     it("should set tabindex -1 on trigger when trigger element is natively focusable", async () => {
       const el = await fixture(html`
         <auro-dropdown chevron>

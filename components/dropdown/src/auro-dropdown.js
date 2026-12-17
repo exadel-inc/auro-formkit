@@ -801,17 +801,21 @@ export class AuroDropdown extends AuroElement {
     if (changedProperties.has('disabled') && this.disabled && this.isPopoverVisible) {
       this.hide();
       this.isPopoverVisible = false;
+
+      // The trigger loses its role while disabled, so a leftover active descendant would be invalid ARIA
+      this.setActiveDescendant(null);
     }
 
     // Note: `disabled` is not a breakpoint (it is not a screen size),
-    // so it looks like we never consume this - however, dropdownBib handles this in the setter as "undefined"
+    // so dropdownBib handles it in the setter as "undefined"
     if (changedProperties.has('fullscreenBreakpoint')) {
       this.bibContent.mobileFullscreenBreakpoint = this.fullscreenBreakpoint;
     }
 
     // when trigger's content is changed without any attribute or node change,
-    // `requestUpdate` needs to be called to update hasTriggerContent
-    if (changedProperties.size === 0 || changedProperties.has('isPopoverVisible')) {
+    // `requestUpdate` needs to be called to update hasTriggerContent.
+    // `disabled` also re-runs it so the trigger leaves/re-enters the tab order.
+    if (changedProperties.size === 0 || changedProperties.has('isPopoverVisible') || changedProperties.has('disabled')) {
       this.handleTriggerContentSlotChange();
     }
 
@@ -1343,8 +1347,9 @@ export class AuroDropdown extends AuroElement {
         // See if any of them are focusable elements
         this.triggerContentFocusable = triggerContentNodes.some((node) => getFocusableElements(node).length > 0);
 
-        // If any of them are focusable elements
-        if (this.triggerContentFocusable) {
+        // The trigger wrapper must not be a tab stop when the slotted content owns focus,
+        // or when the dropdown is disabled (WCAG 2.1.1 — no phantom tab stops)
+        if (this.triggerContentFocusable || this.disabled) {
 
           // Assume the consumer will be providing their own a11y in whatever they passed in
           this.clearTriggerA11yAttributes(trigger);
@@ -1408,17 +1413,20 @@ export class AuroDropdown extends AuroElement {
    * @returns {import('lit').TemplateResult} The template for the shared markup.
    */
   renderBasicHtml(helpTextClasses) {
+    // A disabled trigger must not be a tab stop or advertise an interactive role (WCAG 2.1.1)
+    const omitTriggerA11y = this.disabled || this.triggerContentFocusable;
+
     return html`
       <div>
         <div
           id="trigger"
           class="${classMap(this.commonWrapperClasses)}" part="wrapper"
-          tabindex="${ifDefined(this.triggerContentFocusable ? undefined : this.tabIndex)}"
-          role="${ifDefined(this.triggerContentFocusable ? undefined : this.a11yRole)}"
-          aria-expanded="${ifDefined(this.a11yRole === 'button' || this.triggerContentFocusable ? undefined : this.isPopoverVisible)}"
-          aria-controls="${ifDefined(this.a11yRole === 'button' || this.triggerContentFocusable ? undefined : this.dropdownId)}"
-          aria-haspopup="${ifDefined(this.a11yRole === 'combobox' && !this.triggerContentFocusable ? 'listbox' : undefined)}"
-          aria-labelledby="${ifDefined(this.triggerContentFocusable ? undefined : 'triggerLabel')}"
+          tabindex="${ifDefined(omitTriggerA11y ? undefined : this.tabIndex)}"
+          role="${ifDefined(omitTriggerA11y ? undefined : this.a11yRole)}"
+          aria-expanded="${ifDefined(omitTriggerA11y || this.a11yRole === 'button' ? undefined : this.isPopoverVisible)}"
+          aria-controls="${ifDefined(omitTriggerA11y || this.a11yRole === 'button' ? undefined : this.dropdownId)}"
+          aria-haspopup="${ifDefined(this.a11yRole === 'combobox' && !omitTriggerA11y ? 'listbox' : undefined)}"
+          aria-labelledby="${ifDefined(omitTriggerA11y ? undefined : 'triggerLabel')}"
           aria-disabled="${ifDefined(this.disabled ? 'true' : undefined)}"
           @focusin="${this.handleFocusin}"
           @blur="${this.handleFocusOut}">
