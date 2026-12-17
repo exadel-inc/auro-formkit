@@ -1,0 +1,118 @@
+name: PR Quality
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches-ignore:
+      - 'rc/**'
+      - 'main'
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Shared by the build job (save) and every test job (restore).
+  CACHE_PATHS: |
+    ./components/**/dist
+    ./components/**/demo
+    ./components/**/src/styles/**/*-css.js
+    ./components/**/src/styles/**/*.css
+    ./components/**/src/*Version.js
+    ./components/**/node_modules
+    ./node_modules
+    ./node_modules/.cache/turbo
+    ./custom-elements.json
+    ./apps/**/node_modules
+    ./apps/svelte-framework/.svelte-kit
+    ~/.cache/ms-playwright
+
+jobs:
+  check-commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.1
+      - name: Validate commit messages
+        run: npx --ignore-scripts --package=@aurodesignsystem/auro-cli -- auro cc -l -d
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ['22.22.1', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm ci
+      - run: npm run build
+      # test:dist reads components/*/dist/, so it must run after `npm run build`.
+      - name: Install Playwright browser
+        run: npx playwright install chromium
+      - name: Verify bundled imports
+        run: npm run test:dist
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.CACHE_PATHS }}
+          key: build-${{ matrix.node-version }}-${{ github.run_id }}
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    name: test (${{ matrix.slice.name }}, node ${{ matrix.node-version }})
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['22.22.1', '24']
+        slice:
+          - {name: svelte-framework, command: 'npm run test:framework:svelte'}
+          - {name: react-framework, command: 'npm run test:framework:react'}
+          - {name: bibtemplate, command: 'npx turbo run test --filter=@aurodesignsystem/auro-bibtemplate'}
+          - {name: checkbox, command: 'npx turbo run test --filter=@aurodesignsystem/auro-checkbox'}
+          - {name: combobox, command: 'npx turbo run test --filter=@aurodesignsystem/auro-combobox'}
+          - {name: counter, command: 'npx turbo run test --filter=@aurodesignsystem/auro-counter'}
+          - {name: datepicker, command: 'npx turbo run test --filter=@aurodesignsystem/auro-datepicker'}
+          - {name: dropdown, command: 'npx turbo run test --filter=@aurodesignsystem/auro-dropdown'}
+          - {name: form, command: 'npx turbo run test --filter=@aurodesignsystem/auro-form'}
+          - {name: helptext, command: 'npx turbo run test --filter=@aurodesignsystem/auro-helptext'}
+          - {name: input, command: 'npx turbo run test --filter=@aurodesignsystem/auro-input'}
+          - {name: layout-element, command: 'npx turbo run test --filter=@aurodesignsystem/auro-layout-element'}
+          - {name: menu, command: 'npx turbo run test --filter=@aurodesignsystem/auro-menu'}
+          - {name: radio, command: 'npx turbo run test --filter=@aurodesignsystem/auro-radio'}
+          - {name: select, command: 'npx turbo run test --filter=@aurodesignsystem/auro-select'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.CACHE_PATHS }}
+          key: build-${{ matrix.node-version }}-${{ github.run_id }}
+      - run: ${{ matrix.slice.command }}
+
+  # A single required check for branch protection: fails if any matrix job did.
+  test-results:
+    if: ${{ always() }}
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify all test matrix jobs succeeded
+        run: |
+          if [ "${{ needs.test.result }}" != "success" ]; then
+            echo "One or more test matrix jobs failed (result: ${{ needs.test.result }})"
+            exit 1
+          fi
