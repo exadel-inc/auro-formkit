@@ -48,11 +48,20 @@ export function announceToScreenReader(shadowRoot, text) {
  * (first frame) and then for a Lit update cycle to complete (second frame)
  * before an action such as focusing the close button.
  *
- * @param {Function} fn - The callback to execute after two animation frames.
+ * Also returns a promise, so tests and stories can `await doubleRaf()` instead
+ * of nesting `requestAnimationFrame` calls inline.
+ *
+ * @param {Function} [fn] - Optional callback to execute after two animation frames.
+ * @returns {Promise<void>} Resolves after two animation frames, once `fn` has run.
  */
 export function doubleRaf(fn) {
-  requestAnimationFrame(() => {
-    requestAnimationFrame(fn);
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        fn?.();
+        resolve();
+      });
+    });
   });
 }
 

@@ -27,6 +27,7 @@ import {
 } from './testFixtures.js';
 import { setInputValue, getAnnouncementRoot } from './testFunctions.js';
 import { comboboxKeyboardStrategy } from '../src/comboboxKeyboardStrategy.js';
+import { doubleRaf } from '@aurodesignsystem/utils';
 
 /* eslint-disable no-undef, no-use-before-define, no-magic-numbers, max-statements-per-line, brace-style, no-underscore-dangle, no-unused-expressions */
 
@@ -1179,7 +1180,7 @@ function runFullTest(mobileView) {
 
       // doubleRaf inside the toggled listener — wait both frames plus a
       // tick for the call to land.
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
       await new Promise((resolve) => setTimeout(resolve, 50));
 
       expect(setInputFocusCalls).to.be.at.least(1);
@@ -1233,7 +1234,7 @@ function runFullTest(mobileView) {
       await elementUpdated(el);
       await el.menu.updateComplete;
       // doubleRaf inside setClearBtnFocus plus a settle tick.
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
       await new Promise((resolve) => setTimeout(resolve, 50));
 
       expect(focusCalled).to.be.true;
@@ -1422,7 +1423,7 @@ function runFullTest(mobileView) {
         el.hideBib();
 
         if (mobileView) {
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
           await elementUpdated(el);
         }
         el.blur();
@@ -3513,7 +3514,7 @@ function runFullTest(mobileView) {
       el.value = 'Apples';
       await elementUpdated(el);
       await el.menu.updateComplete;
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
       await new Promise((resolve) => setTimeout(resolve, 50));
 
       // setClearBtnFocus must NOT have been called because the selection
@@ -4339,7 +4340,7 @@ function runFullTest(mobileView) {
               await expect(closeBtn).to.exist;
               closeBtn.click();
 
-              await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+              await doubleRaf();
               await elementUpdated(el);
 
               await expect(el.dropdown.isPopoverVisible).to.be.false;
@@ -4701,7 +4702,7 @@ function runFullTest(mobileView) {
           await elementUpdated(el.dropdown);
 
           // Wait for the doubleRaf-scheduled focus move in the strategy to run.
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
           await elementUpdated(el);
 
           await expect(el.dropdown.isPopoverVisible).to.be.false;
@@ -4726,7 +4727,7 @@ function runFullTest(mobileView) {
           el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }));
 
           // Wait for dialog close + rAF focus restoration
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
           await elementUpdated(el);
 
           await expect(el.dropdown.isPopoverVisible).to.be.false;
@@ -4750,7 +4751,7 @@ function runFullTest(mobileView) {
           // Close the dialog
           // el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }));
           await sendKeys({ press: 'Tab' });
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
           await elementUpdated(el);
 
           await expect(el.dropdown.trigger.inert).to.be.false;
@@ -4837,7 +4838,7 @@ function runFullTest(mobileView) {
         }));
         await elementUpdated(el);
         // Allow for rAF-based close in fullscreen mode
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
         await elementUpdated(el);
 
         await expect(el.dropdown.isPopoverVisible).to.be.false;
@@ -4884,7 +4885,7 @@ function runFullTest(mobileView) {
           bubbles: true
         }));
         await elementUpdated(el);
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
         await elementUpdated(el);
 
         await expect(el.dropdown.isPopoverVisible).to.be.false;
@@ -4908,7 +4909,7 @@ function runFullTest(mobileView) {
 
           el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
           await elementUpdated(el);
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
           await elementUpdated(el);
 
           await expect(el.dropdown.isPopoverVisible).to.be.false;
@@ -4927,7 +4928,7 @@ function runFullTest(mobileView) {
           // before sendKeys runs. Let that rAF fire first, then re-focus so
           // sendKeys lands on the native input.
           el.focus();
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
           el.focus();
           await sendKeys({ press: 'a' });
           el.input.click();
@@ -4940,7 +4941,7 @@ function runFullTest(mobileView) {
             composed: true
           }));
           await elementUpdated(el);
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
           await elementUpdated(el);
 
           await expect(el.dropdown.isPopoverVisible).to.be.false;
@@ -5040,7 +5041,7 @@ function runFullTest(mobileView) {
         // Close the bib first
         el.hideBib();
         await elementUpdated(el);
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
         await elementUpdated(el);
         await expect(el.dropdown.isPopoverVisible).to.be.false;
 
@@ -5149,7 +5150,7 @@ function runFullTest(mobileView) {
         // Close the bib first
         el.hideBib();
         await elementUpdated(el);
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
         await elementUpdated(el);
         await expect(el.dropdown.isPopoverVisible).to.be.false;
 

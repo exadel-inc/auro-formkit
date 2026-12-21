@@ -23,6 +23,7 @@ import {
   inDrawerFixture,
 } from './testFixtures.js';
 import { setScreenSize, getAnnouncementRoot } from './testFunctions.js';
+import { doubleRaf } from '@aurodesignsystem/utils';
 
 // Save original `it` before useAccessibleIt replaces it, so tests that
 // involve third-party components with pre-existing a11y issues (e.g.,
@@ -212,7 +213,7 @@ function runTest(mobileView) {
           await expect(dropdown.isPopoverVisible).to.be.true;
 
           // Wait for double-rAF focus cycle used by configureDropdown
-          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          await doubleRaf();
 
           const closeBtn = el.bibtemplate.shadowRoot.querySelector('#closeButton');
           expect(closeBtn).to.exist;
@@ -3666,7 +3667,7 @@ function runTest(mobileView) {
             await expect(dropdown.isPopoverVisible).to.be.true;
 
             // Wait for fullscreen dialog to settle (double-rAF used by focus migration)
-            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            await doubleRaf();
 
             el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
             await elementUpdated(el);
@@ -4265,7 +4266,7 @@ function runTest(mobileView) {
             await expect(dropdown.isPopoverVisible).to.be.true;
 
             // Wait for fullscreen dialog to settle
-            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            await doubleRaf();
 
             el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }));
             await elementUpdated(el);
@@ -4282,7 +4283,7 @@ function runTest(mobileView) {
             await expect(dropdown.isPopoverVisible).to.be.true;
 
             // Wait for fullscreen dialog to settle
-            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            await doubleRaf();
 
             // Trigger should be inert while fullscreen is open
             expect(dropdown.trigger.inert).to.be.true;
