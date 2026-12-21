@@ -42,7 +42,6 @@ export class AuroCalendar extends RangeDatepicker {
     /**
      * @private
      */
-    this.util = new AuroDatepickerUtilities();
 
     /**
      * @private
@@ -507,24 +506,24 @@ export class AuroCalendar extends RangeDatepicker {
       if (!this.isFullscreen) {
         // On Desktop start the calendar at the central date if it exists, then minDate and finally the current date.
         if (this.centralDateObject) {
-          dateMatches = this.util.datesMatch(this.firstRenderedMonth, this.util.convertDateToFirstOfMonth(this.centralDateObject));
+          dateMatches = AuroDatepickerUtilities.datesMatch(this.firstRenderedMonth, AuroDatepickerUtilities.convertDateToFirstOfMonth(this.centralDateObject));
 
           if (!dateMatches) {
-            this.firstRenderedMonth = this.util.convertDateToFirstOfMonth(this.centralDateObject);
+            this.firstRenderedMonth = AuroDatepickerUtilities.convertDateToFirstOfMonth(this.centralDateObject);
           }
         } else if (this.minDateObject) {
-          dateMatches = this.util.datesMatch(this.firstRenderedMonth, this.util.convertDateToFirstOfMonth(this.minDateObject));
+          dateMatches = AuroDatepickerUtilities.datesMatch(this.firstRenderedMonth, AuroDatepickerUtilities.convertDateToFirstOfMonth(this.minDateObject));
 
           if (!dateMatches) {
-            this.firstRenderedMonth = this.util.convertDateToFirstOfMonth(this.minDateObject);
+            this.firstRenderedMonth = AuroDatepickerUtilities.convertDateToFirstOfMonth(this.minDateObject);
           }
         } else {
           const now = new Date();
 
-          dateMatches = this.util.datesMatch(this.firstRenderedMonth, this.util.convertDateToFirstOfMonth(now));
+          dateMatches = AuroDatepickerUtilities.datesMatch(this.firstRenderedMonth, AuroDatepickerUtilities.convertDateToFirstOfMonth(now));
 
           if (!dateMatches) {
-            this.firstRenderedMonth = this.util.convertDateToFirstOfMonth(now);
+            this.firstRenderedMonth = AuroDatepickerUtilities.convertDateToFirstOfMonth(now);
           }
         }
       } else {
@@ -2006,12 +2005,12 @@ export class AuroCalendar extends RangeDatepicker {
         <div class="calendarNavButtons">
           ${this.showPrevMonthBtn ? html`
           <button tabIndex="0" class="calendarNavBtn prevMonth" aria-label="${this.datepicker?.navLabelPrevMonth || 'Previous month'}" @click="${this.handlePrevMonth}">
-            ${this.util.generateIconHtml(chevronLeft)}
+            ${AuroDatepickerUtilities.generateIconHtml(chevronLeft)}
           </button>
           ` : undefined}
           ${this.showNextMonthBtn ? html`
           <button tabIndex="0" class="calendarNavBtn nextMonth" aria-label="${this.datepicker?.navLabelNextMonth || 'Next month'}" @click="${this.handleNextMonth}">
-            ${this.util.generateIconHtml(chevronRight)}
+            ${AuroDatepickerUtilities.generateIconHtml(chevronRight)}
           </button>
           ` : undefined}
         </div>

@@ -130,7 +130,6 @@ export class AuroDatePicker extends AuroElement {
     /**
      * @private
      */
-    this.util = new AuroDatepickerUtilities();
 
     /**
      * @private
@@ -1614,7 +1613,7 @@ export class AuroDatePicker extends AuroElement {
     }, { signal });
 
     this.calendar.addEventListener('auroCalendar-centralDateChanged', (event) => {
-      const match = this.centralDateObject && this.util.datesMatch(event.detail.date, this.centralDateObject);
+      const match = this.centralDateObject && AuroDatepickerUtilities.datesMatch(event.detail.date, this.centralDateObject);
 
       if (!match) {
         this.calendarRenderUtil.updateCentralDate(this, event.detail.date);
@@ -1699,7 +1698,7 @@ export class AuroDatePicker extends AuroElement {
    * @returns {void}
    */
   handleCalendarCentralDateChange(event) {
-    const match = this.util.datesMatch(event.detail.date, this.centralDateObject);
+    const match = AuroDatepickerUtilities.datesMatch(event.detail.date, this.centralDateObject);
 
     if (!match) {
       this.calendarRenderUtil.updateCentralDate(this, event.detail.date);

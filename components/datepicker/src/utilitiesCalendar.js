@@ -11,7 +11,6 @@ export class CalendarUtilities {
      * The date helpers these methods use.
      * @private
      */
-    this.util = new AuroDatepickerUtilities();
   }
 
 
@@ -89,7 +88,7 @@ export class CalendarUtilities {
     }
 
     if (lastRenderableMonth) {
-      lastRenderableMonth = this.util.convertDateToFirstOfMonth(lastRenderableMonth);
+      lastRenderableMonth = AuroDatepickerUtilities.convertDateToFirstOfMonth(lastRenderableMonth);
     }
 
     // 2. Determine the last month currently rendered into the DOM.
@@ -99,7 +98,7 @@ export class CalendarUtilities {
       lastRenderedMonth = new Date(lastRenderedMonth.setMonth(lastRenderedMonth.getMonth() + 1));
     }
 
-    lastRenderedMonth = this.util.convertDateToFirstOfMonth(lastRenderedMonth);
+    lastRenderedMonth = AuroDatepickerUtilities.convertDateToFirstOfMonth(lastRenderedMonth);
 
     // 3. Compare the two and choose to show or hide the next month button
     if (lastRenderedMonth >= lastRenderableMonth) {
