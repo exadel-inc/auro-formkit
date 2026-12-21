@@ -1046,6 +1046,8 @@ export default class BaseInput extends AuroElement {
       }
 
       let formattedValue = this.value;
+      // Date values that could not be formatted stay raw and must bypass the mask.
+      let writeThroughMask = this.type !== 'date';
       if (this.type === 'date') {
         const formattedDate = this.util.toFormattedValue(this.valueObject, this.format);
         if (!formattedDate) {
@@ -1054,18 +1056,19 @@ export default class BaseInput extends AuroElement {
           formattedValue = this.value;
         } else {
           formattedValue = formattedDate;
+          writeThroughMask = true;
         }
       }
 
       if (formattedValue !== this.inputElement.value) {
         this.skipNextProgrammaticInputEvent = true;
-        if (this.maskInstance && this.type !== 'date') {
+        if (this.maskInstance && writeThroughMask) {
           // Route through the mask so its _value and el.value stay in lock-step
           // (set value calls updateControl which writes el.value = displayValue).
           // Writing el.value directly leaves the mask thinking displayValue is
-          // stale; _saveSelection on the next focus/click then warns. Date is
-          // excluded because its formattedValue can be raw ISO when the calendar
-          // is invalid, and re-masking through mm/dd/yyyy would truncate it and
+          // stale; _saveSelection on the next focus/click then warns. Unformatted
+          // date values are excluded because they can be raw ISO when the calendar
+          // is invalid, and re-masking through mm/dd/yyyy would truncate them and
           // flip validity from patternMismatch to tooShort.
           this.maskInstance.value = formattedValue || '';
         } else if (formattedValue) {
