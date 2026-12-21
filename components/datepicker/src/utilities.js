@@ -12,7 +12,7 @@ export class AuroDatepickerUtilities {
    * @param {Date} date - The date to convert.
    * @returns {Date} The first day of the date's month.
    */
-  convertDateToFirstOfMonth(date) {
+  static convertDateToFirstOfMonth(date) {
     const dateObj = new Date(date);
     return new Date(dateObj.getFullYear(), dateObj.getMonth(), 1);
   }
@@ -23,7 +23,7 @@ export class AuroDatepickerUtilities {
    * @param {Date} date2 - The last date.
    * @returns {Number} The number of months.
    */
-  monthDiff(date1, date2) {
+  static monthDiff(date1, date2) {
     let months = 0;
     months = (date2.getFullYear() - date1.getFullYear()) * 12; // eslint-disable-line no-magic-numbers
     months -= date1.getMonth();
@@ -38,10 +38,8 @@ export class AuroDatepickerUtilities {
    * @param {Object} icon - The icon object containing the SVG.
    * @returns {Object} The SVG element.
    */
-  generateIconHtml(icon) {
-    this.dom = new DOMParser().parseFromString(icon.svg, 'text/html');
-    this.svg = this.dom.body.firstChild;
-    return this.svg;
+  static generateIconHtml(icon) {
+    return new DOMParser().parseFromString(icon.svg, 'text/html').body.firstChild;
   }
 
   /**
@@ -51,7 +49,7 @@ export class AuroDatepickerUtilities {
    * @param {Object} date2 - The second date to compare.
    * @returns {Boolean} True if the dates match; false otherwise.
    */
-  datesMatch(date1, date2) {
+  static datesMatch(date1, date2) {
     return new Date(date1).getTime() === new Date(date2).getTime();
   }
 }

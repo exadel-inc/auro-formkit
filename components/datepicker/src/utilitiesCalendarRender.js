@@ -12,7 +12,6 @@ export class UtilitiesCalendarRender {
      * The date helpers these methods use.
      * @private
      */
-    this.util = new AuroDatepickerUtilities();
   }
 
   /**
@@ -51,7 +50,7 @@ export class UtilitiesCalendarRender {
     if (elem.getAttribute('calendarStartDate') && elem.getAttribute('calendarEndDate')) {
       // if we have a defined range of months, use that
       // prop is not in sync with attribute yet, use attribute value
-      elem.calendarRangeMonths = elem.util.monthDiff(dateFormatter.stringToDateInstance(elem.getAttribute('calendarStartDate')), dateFormatter.stringToDateInstance(elem.getAttribute('calendarEndDate')));
+      elem.calendarRangeMonths = AuroDatepickerUtilities.monthDiff(dateFormatter.stringToDateInstance(elem.getAttribute('calendarStartDate')), dateFormatter.stringToDateInstance(elem.getAttribute('calendarEndDate')));
     } else {
       // if we don't have a defined range of months, use undefined
       elem.calendarRangeMonths = undefined;
@@ -112,7 +111,7 @@ export class UtilitiesCalendarRender {
     // 3. If maximumRenderableMonths() returns 0 (e.g. an invalid/empty defined range),
     //    fall back to the min/max date range so something is rendered.
     if (!calendarCount && elem.minDate && elem.maxDate) {
-      calendarCount = this.util.monthDiff(elem.minDateObject, elem.maxDateObject);
+      calendarCount = AuroDatepickerUtilities.monthDiff(elem.minDateObject, elem.maxDateObject);
     }
 
     if (elem.numCalendars !== calendarCount) {
@@ -140,7 +139,7 @@ export class UtilitiesCalendarRender {
     }
 
     // sets to the first day of the month
-    elem.firstMonthRenderable = elem.util.convertDateToFirstOfMonth(firstMonthDate);
+    elem.firstMonthRenderable = AuroDatepickerUtilities.convertDateToFirstOfMonth(firstMonthDate);
   }
 
   /**

@@ -7,6 +7,7 @@ import designTokens from '@aurodesignsystem/design-tokens/dist/legacy/auro-class
 import '../src/registered.js';
 import { dateSlotFixture, popoverSlotFixture, inDialogFixture, inDrawerFixture } from './testFixtures.js';
 import { setInputValue, getInput } from './testFunctions.js';
+import { AuroDatepickerUtilities } from '../src/utilities.js';
 
 const mobileBreakpointWidth = parseInt(designTokens['ds-grid-breakpoint-sm'], 10) - 1;
 
@@ -4051,13 +4052,18 @@ function runFullTest(mobileView) {
 
     // ─── utilities: monthDiff returns 0 when date2 is before date1 ─────
     it('monthDiff returns 0 when date2 is before date1', async () => {
+      const result = AuroDatepickerUtilities.monthDiff(new Date(2025, 6, 1), new Date(2024, 0, 1));
+      await expect(result).to.equal(0);
+    });
+
+    it('does not create a utilities instance on the element', async () => {
       const el = await fixture(html`
         <auro-datepicker></auro-datepicker>
       `);
       await elementUpdated(el);
 
-      const result = el.util.monthDiff(new Date(2025, 6, 1), new Date(2024, 0, 1));
-      await expect(result).to.equal(0);
+      await expect(el.util).to.be.undefined;
+      await expect(el.calendar.util).to.be.undefined;
     });
 
     // ─── labelHidden returns true when dvInputOnly with value and no focus ─
