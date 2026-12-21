@@ -2,7 +2,7 @@
 <p>Every <code>&lt;auro-combobox&gt;</code> needs the following content:</p>
 <ul>
   <li><strong>A label in the <code>label</code> slot</strong>: Names the combobox for screen readers.</li>
-  <li><strong>Text in the <code>ariaLabel.input.clear</code> slot</strong>: Names the clear button for screen readers, such as "Clear airport". The combobox has no default text for it.</li>
+  <li><strong>Text in the <code>ariaLabel.input.clear</code> slot</strong>: Names the clear button for screen readers, such as "Clear airport". Defaults to "Clear Input".</li>
   <li><strong>A headline in the <code>bib.fullscreen.headline</code> slot</strong>: Shown above the options when the bib opens fullscreen on small screens.</li>
   <li><strong>One or more <code>&lt;auro-menuoption&gt;</code> elements</strong>: Placed inside an <code>&lt;auro-menu&gt;</code> in the default slot to define the available choices.</li>
 </ul>

@@ -1,4 +1,5 @@
 /* eslint-disable max-lines, function-paren-newline */
+import { useAccessibleIt } from "@aurodesignsystem/auro-library/scripts/test-plugin/iterateWithA11Check.mjs";
 import { fixture, html, expect, waitUntil, elementUpdated, oneEvent } from '@open-wc/testing';
 import { setViewport, sendKeys } from '@web/test-runner-commands';
 import '../src/registered.js';
@@ -29,6 +30,13 @@ import { setInputValue, getAnnouncementRoot } from './testFunctions.js';
 import { comboboxKeyboardStrategy } from '../src/comboboxKeyboardStrategy.js';
 
 /* eslint-disable no-undef, no-use-before-define, no-magic-numbers, max-statements-per-line, brace-style, no-underscore-dangle, no-unused-expressions */
+
+// Save original `it` before useAccessibleIt replaces it, so tests that
+// render inverse/onDark styles without a dark background can opt out of the
+// automatic check (color-contrast would fail on the white test page).
+const rawIt = it;
+
+useAccessibleIt();
 
 // Desktop Test Suite
 // "false" means large viewport = false
@@ -174,6 +182,7 @@ function runFullTest(mobileView) {
       const el = await fixture(html`
         <auro-combobox>
           <span slot="label">Name</span>
+          <span slot="bib.fullscreen.headline">Bib Headline</span>
           <auro-menu>
             <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
             <auro-menuoption value="Oranges" id="option-1">Oranges</auro-menuoption>
@@ -225,6 +234,7 @@ function runFullTest(mobileView) {
       const el = await fixture(html`
         <auro-combobox>
           <span slot="label">Name</span>
+          <span slot="bib.fullscreen.headline">Bib Headline</span>
           <auro-menu>
             <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
             <auro-menuoption static value="Header" id="option-static">Category Header</auro-menuoption>
@@ -1287,7 +1297,8 @@ function runFullTest(mobileView) {
         await expect(el.getAttribute('appearance')).to.equal('default');
       });
 
-      it('should update when appearance attribute is set', async () => {
+      // Uses rawIt to skip automatic a11y check — inverse appearance without dark background fails color-contrast
+      rawIt('should update when appearance attribute is set', async () => {
         const el = await defaultFixture(mobileView);
 
         el.setAttribute('appearance', 'inverse');
@@ -1841,7 +1852,8 @@ function runFullTest(mobileView) {
         await expect(el.hasAttribute('onDark')).to.be.false;
       });
 
-      it('should reflect onDark attribute when set', async () => {
+      // Uses rawIt to skip automatic a11y check — inverse appearance without dark background fails color-contrast
+      rawIt('should reflect onDark attribute when set', async () => {
         const el = await defaultFixture(mobileView);
 
         el.onDark = true;
@@ -3419,7 +3431,8 @@ function runFullTest(mobileView) {
       el.handleSlotChange({ target: mockSlot });
     });
 
-    it('render uses inverse appearance for error helpText when onDark is true', async () => {
+    // Uses rawIt to skip automatic a11y check — onDark without dark background fails color-contrast
+    rawIt('render uses inverse appearance for error helpText when onDark is true', async () => {
       const el = await defaultFixture(mobileView);
       await elementUpdated(el);
 
@@ -3821,8 +3834,8 @@ function runFullTest(mobileView) {
       }
     });
 
-    describe('updateBibDialogRole', () => {
-      it('should set bib dialogRole to presentation on desktop to suppress verbose announcements', async () => {
+    describe('bib dialog role', () => {
+      it('should keep the native dialog role on desktop', async () => {
         // Use a wide viewport so the bib does NOT go fullscreen
         await setViewport({
           width: 1024,
@@ -3832,6 +3845,7 @@ function runFullTest(mobileView) {
         const el = await fixture(html`
           <auro-combobox>
             <span slot="label">Name</span>
+            <span slot="bib.fullscreen.headline">Bib Headline</span>
             <auro-menu>
               <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
               <auro-menuoption value="Oranges" id="option-1">Oranges</auro-menuoption>
@@ -3851,29 +3865,8 @@ function runFullTest(mobileView) {
         const bibEl = el.dropdown.bibElement.value;
         const dialog = bibEl.shadowRoot.querySelector('dialog');
 
-        expect(bibEl.dialogRole).to.equal('presentation');
-        expect(dialog.getAttribute('role')).to.equal('presentation');
-      });
-
-      it('should clear bib dialogRole in fullscreen mode to preserve native dialog semantics', async () => {
-        const el = await defaultFixture(mobileView);
-
-        await elementUpdated(el);
-
-        // Open the bib by typing
-        await elementUpdated(el);
-        await sendKeys({ press: 'a' });
-        el.input.click();
-        await elementUpdated(el);
-
-        // Simulate fullscreen strategy change (resize observers don't fire in test env)
-        el.dropdownOpen = true;
-
-        const bibEl = el.dropdown.bibElement.value;
-        const dialog = bibEl.shadowRoot.querySelector('dialog');
-
-        await expect(bibEl.dialogRole).to.be.undefined;
-        await expect(dialog.hasAttribute('role')).to.be.false;
+        // role="presentation" is not allowed on <dialog> and is ignored on focusable elements
+        expect(dialog.hasAttribute('role')).to.be.false;
       });
     });
 
@@ -3951,15 +3944,34 @@ function runFullTest(mobileView) {
         await expect(selectedOption.getAttribute('aria-selected')).to.equal('true');
       });
 
-      it('trigger input has aria-controls referencing the dropdown bib', async () => {
+      it('trigger and bib inputs have aria-controls referencing the menu', async () => {
+        const el = await defaultFixture(mobileView);
+        await elementUpdated(el);
+        await el.input.updateComplete;
+        await el.inputInBib.updateComplete;
+
+        await expect(el.input.inputElement.ariaControlsElements).to.deep.equal([el.menu]);
+        await expect(el.inputInBib.inputElement.ariaControlsElements).to.deep.equal([el.menu]);
+      });
+
+      it('menu is labelled by the combobox label', async () => {
         const el = await defaultFixture(mobileView);
         await elementUpdated(el);
 
-        const triggerInput = el.dropdown.querySelector('[slot="trigger"]');
-        const nativeInput = triggerInput.inputElement;
+        await expect(el.menu.getAttribute('aria-label')).to.equal('Name');
+      });
 
-        await expect(nativeInput.getAttribute('aria-controls')).to.exist;
-        await expect(nativeInput.getAttribute('aria-controls')).to.not.be.empty;
+      it('clear button has a default accessible name', async () => {
+        const el = await defaultFixture(mobileView);
+        await elementUpdated(el);
+
+        const slot = el.shadowRoot.querySelector('slot[name="ariaLabel.input.clear"]');
+
+        const text = slot.assignedNodes({ flatten: true })
+          .map((node) => node.textContent)
+          .join('');
+
+        await expect(text).to.equal('Clear Input');
       });
 
       it('trigger input is labelled by its label element', async () => {
@@ -5307,6 +5319,7 @@ function runFullTest(mobileView) {
         const el = await fixture(html`
           <auro-combobox>
             <span slot="label">Name</span>
+            <span slot="bib.fullscreen.headline">Bib Headline</span>
             <auro-menu>
               <auro-menuoption value="Apples" id="end-dis-option-0">Apples</auro-menuoption>
               <auro-menuoption value="Oranges" id="end-dis-option-1">Oranges</auro-menuoption>
@@ -5347,6 +5360,7 @@ function runFullTest(mobileView) {
         const el = await fixture(html`
           <auro-combobox>
             <span slot="label">Name</span>
+            <span slot="bib.fullscreen.headline">Bib Headline</span>
             <auro-menu>
               <auro-menuoption value="Apples" id="wrap-dis-option-0">Apples</auro-menuoption>
               <auro-menuoption value="Oranges" id="wrap-dis-option-1">Oranges</auro-menuoption>
