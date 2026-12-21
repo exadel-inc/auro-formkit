@@ -691,17 +691,18 @@ export class AuroCounterGroup extends AuroElement {
       return;
     }
 
-    this.value = Array.from(this.counters).reduce((acc, counter, index) => {
+    const value = {};
+    let total = 0;
+    this.counters.forEach((counter, index) => {
       const name = counter.hasAttribute('name') ? counter.getAttribute('name') : `counter-${index}`;
-      acc[name] = this.safeNumberConversion(counter.value);
-      return acc;
-    }, {});
+      const count = this.safeNumberConversion(counter.value);
+      value[name] = count;
+      total += count;
+    });
+    this.value = value;
+    this.total = total;
 
-    this.total = Array.from(this.counters).reduce(
-      (total, counter) => total + this.safeNumberConversion(counter.value),
-      0,
-    );
-
+    // Needs the final total, so it cannot share the pass above.
     this.counters.forEach((counter) => {
       this.manageDisabled(counter);
     });
