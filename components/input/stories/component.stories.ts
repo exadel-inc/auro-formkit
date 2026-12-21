@@ -135,7 +135,7 @@ export const InputValidateOnInputPatternMismatch: Story = {
   validateOnInput
   required
   pattern="[a-zA-Z-.']+( +[a-zA-Z-.']+)+"
-  setCustomValidityPatternMismatch="Full name requires two or more names with at least one space.">
+  setCustomValidityPatternMismatch="Full name requires two or more names separated by a space, using only letters, hyphens (-), apostrophes (') and periods (.).">
   <span slot="label">Full Name</span>
   <span slot="helpText">Please enter your full name as it appears on the card.</span>
 </auro-input>
@@ -159,7 +159,7 @@ export const InputValidateOnInputValid: Story = {
   validateOnInput
   required
   pattern="[a-zA-Z-.']+( +[a-zA-Z-.']+)+"
-  setCustomValidityPatternMismatch="Full name requires two or more names with at least one space.">
+  setCustomValidityPatternMismatch="Full name requires two or more names separated by a space, using only letters, hyphens (-), apostrophes (') and periods (.).">
   <span slot="label">Full Name</span>
   <span slot="helpText">Please enter your full name as it appears on the card.</span>
 </auro-input>
