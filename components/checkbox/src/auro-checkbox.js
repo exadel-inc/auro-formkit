@@ -8,6 +8,7 @@
 import { LitElement, html } from "lit";
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { createRef, ref } from 'lit/directives/ref.js';
 
 import styleCss from "./styles/auro-checkbox-css.js";
 import colorCss from "./styles/color-css.js";
@@ -57,6 +58,11 @@ export class AuroCheckbox extends LitElement {
     super();
 
     this._initializeDefaults();
+
+    /**
+     * @private
+     */
+    this.inputRef = createRef();
   }
 
   /**
@@ -352,7 +358,7 @@ export class AuroCheckbox extends LitElement {
       }
 
       if (!this.disabled) {
-        this.shadowRoot.querySelector('input').click();
+        this.inputRef.value.click();
         this.handleFocusin();
       }
     });
@@ -412,7 +418,7 @@ export class AuroCheckbox extends LitElement {
     if (event.key === ' ' && !this.disabled) {
       event.preventDefault();
 
-      this.shadowRoot.querySelector('input').click();
+      this.inputRef.value.click();
     }
   }
 
@@ -432,6 +438,7 @@ export class AuroCheckbox extends LitElement {
           <input
             class="util_displayHidden cbx--input"
             part="checkbox-input"
+            ${ref(this.inputRef)}
             @change="${this.handleChange}"
             @input="${this.handleInput}"
             ?disabled="${this.disabled}"
