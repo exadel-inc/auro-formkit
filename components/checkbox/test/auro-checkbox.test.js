@@ -89,6 +89,23 @@ function runFullTest(mobileView) {
       expect(el.checked).to.not.be.true;
     });
 
+    it('should toggle its own input on host click and Space even when another input precedes it', async () => {
+      const el = await fixture(html`<auro-checkbox value="opt">Option</auro-checkbox>`);
+      const decoy = document.createElement('input');
+      decoy.type = 'checkbox';
+      decoy.hidden = true;
+      el.shadowRoot.prepend(decoy);
+
+      el.click();
+      await elementUpdated(el);
+      expect(el.checked).to.be.true;
+
+      el.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+      await elementUpdated(el);
+      expect(el.checked).to.be.false;
+      expect(decoy.checked).to.be.false;
+    });
+
     it('should prevent interaction when disabled', async () => {
       const el = await fixture(html`<auro-checkbox value="opt" disabled>Option</auro-checkbox>`);
       const input = el.shadowRoot.querySelector('input');
