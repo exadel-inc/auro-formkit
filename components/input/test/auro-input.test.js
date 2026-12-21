@@ -1861,7 +1861,7 @@ function runFullTest(mobileView) {
     describe('validateOnInput', () => {
       it('should validate on each input event', async () => {
         const el = await fixture(html`
-            <auro-input id="validation1" required validateOnInput pattern="[a-zA-Z-.']+( +[a-zA-Z-.']+)+" setCustomValidity="Full name requires two or more names with at least one space.">
+            <auro-input id="validation1" required validateOnInput pattern="[a-zA-Z-.']+( +[a-zA-Z-.']+)+" setCustomValidityPatternMismatch="Full name requires two or more names separated by a space, using only letters, hyphens (-), apostrophes (') and periods (.).">
               <span slot="label">Full Name</span>
               <span slot="helpText">Please enter your full name as it appears on the card.</span>
             </auro-input>
@@ -1872,7 +1872,11 @@ function runFullTest(mobileView) {
         setInputValue(el, 'dale');
         await elementUpdated(el);
         expect(el.getAttribute('validity')).to.be.equal('patternMismatch');
+        expect(el.errorMessage).to.equal("Full name requires two or more names separated by a space, using only letters, hyphens (-), apostrophes (') and periods (.).");
         setInputValue(el, 'dale sande');
+        await elementUpdated(el);
+        expect(el.getAttribute('validity')).to.be.equal('valid');
+        setInputValue(el, "Mary-Jane O'Neil Jr.");
         await elementUpdated(el);
         expect(el.getAttribute('validity')).to.be.equal('valid');
       });
