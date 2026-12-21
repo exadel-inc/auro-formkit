@@ -132,6 +132,22 @@ function runFullTest(mobileView) {
           counter2: 3 });
       });
 
+      it('should key an unnamed counter by its index', async () => {
+        const el = await fixture(html`
+                <auro-counter-group>
+                    <auro-counter name="adults" value="2">Counter1</auro-counter>
+                    <auro-counter value="3">Counter2</auro-counter>
+                </auro-counter-group>
+            `);
+
+        el.configureCounters();
+        el.updateValue();
+
+        expect(el.value).to.deep.equal({ adults: 2,
+          'counter-1': 3 });
+        expect(el.total).to.equal(5);
+      });
+
       it('should key the value by a counter name set as a property', async () => {
         const el = await fixture(html`
                 <auro-counter-group>
