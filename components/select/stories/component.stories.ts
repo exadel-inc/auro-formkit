@@ -9,6 +9,7 @@ import '../../menu/src/registered';
 import '../src/registered';
 import '@aurodesignsystem/auro-dialog';
 import '@aurodesignsystem/auro-drawer';
+import { doubleRaf } from '@aurodesignsystem/utils';
 
 const meta: Meta = {
   component: 'auro-select',
@@ -390,7 +391,7 @@ export const SelectEmphasizedOpen: Story = {
     const el = canvasElement.querySelector('auro-select') as any;
     await el.updateComplete;
     el.showBib();
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await doubleRaf();
     await wait(100);
     await wait(50);
     await expect(el.isPopoverVisible).toBe(true);
@@ -424,7 +425,7 @@ export const SelectSnowflakeOpen: Story = {
     el.showBib();
 
     // Allow fullscreen bib focus/positioning and Lit updates to settle for snapshot stability.
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await doubleRaf();
     await wait(100);
     await wait(50);
 
@@ -457,7 +458,7 @@ export const SelectFullscreenEnterOnCloseSelectsActiveOption: Story = {
     await el.updateComplete;
 
     el.showBib();
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await doubleRaf();
 
     const dropdown = el.dropdown;
     const bib = dropdown.bibContent;

@@ -7,6 +7,7 @@ import designTokens from '@aurodesignsystem/design-tokens/dist/legacy/auro-class
 import '../src/registered.js';
 import { dateSlotFixture, popoverSlotFixture, inDialogFixture, inDrawerFixture } from './testFixtures.js';
 import { setInputValue, getInput } from './testFunctions.js';
+import { doubleRaf } from '@aurodesignsystem/utils';
 
 const mobileBreakpointWidth = parseInt(designTokens['ds-grid-breakpoint-sm'], 10) - 1;
 
@@ -134,7 +135,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -1235,7 +1236,7 @@ function runFullTest(mobileView) {
         await expect(dropdown.isPopoverVisible).to.be.true;
 
         await el.dropdown.updateComplete;
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }));
         await elementUpdated(el);
@@ -1258,7 +1259,7 @@ function runFullTest(mobileView) {
         await expect(dropdown.isPopoverVisible).to.be.true;
 
         await el.dropdown.updateComplete;
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         // Trigger should be inert while fullscreen is open
         expect(dropdown.trigger.inert).to.be.true;
@@ -1318,7 +1319,7 @@ function runFullTest(mobileView) {
           input.click();
           await expect(dropdown.isPopoverVisible).to.be.true;
           await el.dropdown.updateComplete;
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
           // Sanity: the touch layout opened as a fullscreen modal dialog.
           expect(dropdown.isBibFullscreen).to.be.true;
 
@@ -1368,7 +1369,7 @@ function runFullTest(mobileView) {
         input.click();
         await expect(dropdown.isPopoverVisible).to.be.true;
         await el.dropdown.updateComplete;
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
         expect(dropdown.isBibFullscreen).to.be.true;
 
         // Spy on the input's programmatic focus.
@@ -1419,7 +1420,7 @@ function runFullTest(mobileView) {
         input.click();
         await expect(dropdown.isPopoverVisible).to.be.true;
         await el.dropdown.updateComplete;
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
         expect(dropdown.isBibFullscreen).to.be.true;
 
         // Mirror "after a date is selected".
@@ -1466,7 +1467,7 @@ function runFullTest(mobileView) {
         await expect(dropdown.isPopoverVisible).to.be.true;
 
         await el.dropdown.updateComplete;
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         // Tab dispatched from within the bib should not close the bib (the old
         // strategy closed on Tab; the new behavior keeps it open).
@@ -1541,7 +1542,7 @@ function runFullTest(mobileView) {
           dropdown.dispatchEvent(new CustomEvent('auroDropdown-strategy-change'));
           await dropdown.updateComplete;
           await calendar.updateComplete;
-          await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+          await doubleRaf();
 
           await expect(calendar.isFullscreen).to.be.true;
         });
@@ -1574,7 +1575,7 @@ function runFullTest(mobileView) {
           dropdown.dispatchEvent(new CustomEvent('auroDropdown-strategy-change'));
           await dropdown.updateComplete;
           await calendar.updateComplete;
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
           await expect(calendar.isFullscreen).to.be.true;
 
           // Now simulate strategy change back to floating
@@ -1583,7 +1584,7 @@ function runFullTest(mobileView) {
           dropdown.dispatchEvent(new CustomEvent('auroDropdown-strategy-change'));
           await dropdown.updateComplete;
           await calendar.updateComplete;
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
 
           await expect(calendar.isFullscreen).to.be.false;
         });
@@ -1620,7 +1621,7 @@ function runFullTest(mobileView) {
           await elementUpdated(dropdown);
           dropdown.dispatchEvent(new CustomEvent('auroDropdown-strategy-change'));
           await dropdown.updateComplete;
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
 
           await expect(dropdown.trigger.inert).to.be.true;
 
@@ -1632,7 +1633,7 @@ function runFullTest(mobileView) {
           await elementUpdated(dropdown);
           dropdown.dispatchEvent(new CustomEvent('auroDropdown-strategy-change'));
           await dropdown.updateComplete;
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
 
           await expect(dropdown.trigger.inert).to.be.false;
         });
@@ -5303,7 +5304,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const initialActive = calendar.activeCellDate;
@@ -5327,7 +5328,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -5354,7 +5355,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -5379,7 +5380,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const activeCell = calendar.getAllFocusableCells().find((cell) => cell.active);
@@ -5410,7 +5411,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const activeCell = calendar.getAllFocusableCells().find((cell) => cell.active);
@@ -5441,7 +5442,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -5453,7 +5454,7 @@ function runFullTest(mobileView) {
         }));
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         // Should have moved to Feb 4, 2024 (28 + 7 = Feb 4)
         expect(calendar.activeCellDate).to.exist;
@@ -5468,7 +5469,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -5480,7 +5481,7 @@ function runFullTest(mobileView) {
         }));
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         // Should have moved back 7 days (Dec 27, 2023)
         expect(calendar.activeCellDate).to.exist;
@@ -5495,7 +5496,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -5513,8 +5514,8 @@ function runFullTest(mobileView) {
         }));
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
       });
@@ -5527,7 +5528,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -5545,8 +5546,8 @@ function runFullTest(mobileView) {
         }));
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
       });
@@ -5559,7 +5560,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -5576,8 +5577,8 @@ function runFullTest(mobileView) {
         }));
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
       });
@@ -5590,7 +5591,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -5607,8 +5608,8 @@ function runFullTest(mobileView) {
         }));
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
       });
@@ -5623,7 +5624,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -5650,7 +5651,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -5677,8 +5678,8 @@ function runFullTest(mobileView) {
         });
         await elementUpdated(calendar);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.equal(expectedTarget);
       });
@@ -5691,7 +5692,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -5716,8 +5717,8 @@ function runFullTest(mobileView) {
         });
         await elementUpdated(calendar);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.equal(expectedTarget);
       });
@@ -5730,7 +5731,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const initialActive = calendar.activeCellDate;
@@ -5756,7 +5757,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -5784,7 +5785,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -5808,8 +5809,8 @@ function runFullTest(mobileView) {
         });
         await elementUpdated(calendar);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.equal(expectedTarget);
       });
@@ -5822,7 +5823,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -5846,8 +5847,8 @@ function runFullTest(mobileView) {
         });
         await elementUpdated(calendar);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.equal(expectedTarget);
       });
@@ -5860,7 +5861,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -5890,7 +5891,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const jan5ts = Math.floor(new Date(2024, 0, 5).getTime() / 1000);
@@ -5906,7 +5907,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const jan25ts = Math.floor(new Date(2024, 0, 25).getTime() / 1000);
@@ -5922,7 +5923,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const jan15ts = Math.floor(new Date(2024, 0, 15).getTime() / 1000);
@@ -5940,7 +5941,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const jan15ts = Math.floor(new Date(2024, 0, 15).getTime() / 1000);
@@ -5959,7 +5960,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const jan15ts = Math.floor(new Date(2024, 0, 15).getTime() / 1000);
@@ -5980,7 +5981,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const jan15ts = Math.floor(new Date(2024, 0, 15).getTime() / 1000);
@@ -5998,7 +5999,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -6016,7 +6017,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         calendar.noRange = true;
@@ -6033,7 +6034,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         calendar.noRange = false;
@@ -6051,7 +6052,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         calendar.noRange = false;
@@ -6070,7 +6071,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -6095,7 +6096,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         calendar.activeCellDate = null;
@@ -6112,7 +6113,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         calendar.activeCellDate = undefined;
@@ -6129,7 +6130,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const cells = calendar.getAllFocusableCells();
@@ -6154,7 +6155,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         // Set an activeCellDate far outside the rendered month range.
@@ -6173,7 +6174,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const cells = calendar.getAllFocusableCells();
@@ -6210,7 +6211,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const cells = calendar.getAllFocusableCells();
@@ -6277,7 +6278,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const cells = calendar.getAllFocusableCells();
@@ -6323,7 +6324,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const monthEl = calendar.shadowRoot.querySelector('auro-formkit-calendar-month');
@@ -6351,7 +6352,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const grid = calendar.shadowRoot.querySelector('#calendarGrid');
@@ -6404,7 +6405,7 @@ function runFullTest(mobileView) {
           input.click();
           await elementUpdated(el);
           await nextFrame();
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await doubleRaf();
 
           const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -6423,7 +6424,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         calendar.dateFrom = undefined;
@@ -6440,7 +6441,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -6462,7 +6463,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -6484,7 +6485,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -6509,7 +6510,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -6533,7 +6534,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const result = calendar.computeActiveDate({ skipDateFrom: false });
@@ -6549,7 +6550,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const result = calendar.computeActiveDate();
@@ -6569,7 +6570,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -6596,7 +6597,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -6631,7 +6632,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const result = calendar.computeActiveDate();
@@ -6649,7 +6650,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const result = calendar.computeActiveDate();
@@ -6670,7 +6671,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const result = calendar.computeActiveDate();
@@ -6689,7 +6690,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const result = calendar.computeActiveDate();
@@ -6708,7 +6709,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         el.blackoutDates = [
@@ -6742,7 +6743,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -6774,7 +6775,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -6805,7 +6806,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -6831,7 +6832,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -6857,7 +6858,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -6904,7 +6905,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -6927,7 +6928,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -6958,7 +6959,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -6989,7 +6990,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -7020,7 +7021,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -7058,7 +7059,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -7098,7 +7099,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -7137,7 +7138,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7171,8 +7172,8 @@ function runFullTest(mobileView) {
           }
         });
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
         calendar.getAllFocusableCells = originalGetCells;
@@ -7186,7 +7187,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7217,8 +7218,8 @@ function runFullTest(mobileView) {
           }
         });
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
         calendar.getAllFocusableCells = originalGetCells;
@@ -7232,7 +7233,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7262,8 +7263,8 @@ function runFullTest(mobileView) {
           }
         });
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
         calendar.getAllFocusableCells = originalGetCells;
@@ -7277,7 +7278,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7306,8 +7307,8 @@ function runFullTest(mobileView) {
           }
         });
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
         calendar.getAllFocusableCells = originalGetCells;
@@ -7323,7 +7324,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7356,8 +7357,8 @@ function runFullTest(mobileView) {
         }));
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
         calendar.getAllFocusableCells = originalGetCells;
@@ -7371,7 +7372,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7403,8 +7404,8 @@ function runFullTest(mobileView) {
         }));
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
         calendar.getAllFocusableCells = originalGetCells;
@@ -7420,7 +7421,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -7452,7 +7453,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -7486,7 +7487,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -7520,7 +7521,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -7554,7 +7555,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         calendar.centralDate = null;
@@ -7592,7 +7593,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7617,7 +7618,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7647,7 +7648,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7664,8 +7665,8 @@ function runFullTest(mobileView) {
           }
         });
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
       });
@@ -7678,7 +7679,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7710,8 +7711,8 @@ function runFullTest(mobileView) {
           }
         });
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
         calendar.getAllFocusableCells = originalGetCells;
@@ -7727,7 +7728,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7757,7 +7758,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7774,8 +7775,8 @@ function runFullTest(mobileView) {
           composed: true
         }));
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
       });
@@ -7788,7 +7789,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7817,7 +7818,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7846,7 +7847,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7862,7 +7863,7 @@ function runFullTest(mobileView) {
           composed: true
         }));
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
       });
@@ -7877,7 +7878,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7920,8 +7921,8 @@ function runFullTest(mobileView) {
           composed: true
         }));
 
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         calendar.getAllFocusableCells = origGetCells;
         calendar.handleNextMonth = origNext;
@@ -7937,7 +7938,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -7971,8 +7972,8 @@ function runFullTest(mobileView) {
           composed: true
         }));
 
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         expect(calendar.activeCellDate).to.exist;
         calendar.getAllFocusableCells = origGetCells;
@@ -7989,7 +7990,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const prevBtn = calendar.shadowRoot.querySelector('.prevMonth');
@@ -8013,7 +8014,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const activeCell = calendar.getAllFocusableCells().find((cell) => cell.active);
@@ -8049,7 +8050,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const activeCell = calendar.getAllFocusableCells().find((cell) => cell.active);
@@ -8087,7 +8088,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -8172,7 +8173,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
       calendar.locale = { code: 'en-US' };
@@ -8189,7 +8190,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
       const now = new Date();
@@ -8213,7 +8214,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
       calendar.numCalendars = 2;
@@ -8232,7 +8233,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
       const allCells = calendar.getAllFocusableCells();
@@ -8263,7 +8264,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
       const allCells = calendar.getAllFocusableCells();
@@ -8292,7 +8293,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
       const allCells = calendar.getAllFocusableCells();
@@ -8337,7 +8338,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
       await elementUpdated(calendar);
@@ -8365,7 +8366,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
       await elementUpdated(calendar);
@@ -8390,7 +8391,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
       const allCells = calendar.getAllFocusableCells();
@@ -8415,7 +8416,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
       const allCells = calendar.getAllFocusableCells();
@@ -8444,7 +8445,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -8544,7 +8545,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
       const months = calendar.shadowRoot.querySelectorAll('auro-formkit-calendar-month');
@@ -8573,7 +8574,7 @@ function runFullTest(mobileView) {
       input.click();
       await elementUpdated(el);
       await nextFrame();
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await doubleRaf();
 
       const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
       const months = calendar.shadowRoot.querySelectorAll('auro-formkit-calendar-month');
@@ -8798,7 +8799,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -8815,7 +8816,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -8835,7 +8836,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -8857,7 +8858,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -8891,7 +8892,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const initialActive = calendar.activeCellDate;
@@ -8921,7 +8922,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const initialActive = calendar.activeCellDate;
@@ -8951,7 +8952,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const initialActive = calendar.activeCellDate;
@@ -9194,7 +9195,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -9440,7 +9441,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const savedLocale = calendar.locale;
@@ -9465,7 +9466,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -9483,7 +9484,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const first = calendar._getBlackoutSet();
@@ -9505,7 +9506,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const set = calendar._getBlackoutSet();
@@ -9644,7 +9645,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const cells = calendar.getAllFocusableCells();
@@ -9664,7 +9665,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const cells = calendar.getAllFocusableCells();
@@ -9697,7 +9698,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -9724,7 +9725,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -9757,7 +9758,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -9778,7 +9779,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -9808,7 +9809,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -9831,7 +9832,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -9856,7 +9857,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const jan15ts = Math.floor(new Date(2024, 0, 15).getTime() / 1000);
@@ -9878,7 +9879,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const jan15ts = Math.floor(new Date(2024, 0, 15).getTime() / 1000);
@@ -10158,7 +10159,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const initialActive = calendar.activeCellDate;
@@ -10186,7 +10187,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const initialActive = calendar.activeCellDate;
@@ -10214,7 +10215,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const initialActive = calendar.activeCellDate;
@@ -10242,7 +10243,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
 
@@ -10254,7 +10255,7 @@ function runFullTest(mobileView) {
         }));
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         // Should navigate to Dec 31, 2023 (prev month boundary)
         expect(calendar.activeCellDate).to.exist;
@@ -10299,7 +10300,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -10339,8 +10340,8 @@ function runFullTest(mobileView) {
           composed: true
         }));
 
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         calendar.getAllFocusableCells = origGetCells;
         calendar.handleNextMonth = origNext;
@@ -10354,7 +10355,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -10393,8 +10394,8 @@ function runFullTest(mobileView) {
           composed: true
         }));
 
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         calendar.getAllFocusableCells = origGetCells;
         calendar.handleNextMonth = origNext;
@@ -10408,7 +10409,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -10447,8 +10448,8 @@ function runFullTest(mobileView) {
           composed: true
         }));
 
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         calendar.getAllFocusableCells = origGetCells;
         calendar.handlePrevMonth = origPrev;
@@ -10462,7 +10463,7 @@ function runFullTest(mobileView) {
         input.click();
         await elementUpdated(el);
         await nextFrame();
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
 
         const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
         const allCells = calendar.getAllFocusableCells();
@@ -10494,8 +10495,8 @@ function runFullTest(mobileView) {
           composed: true
         }));
 
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
+        await doubleRaf();
 
         calendar.getAllFocusableCells = origGetCells;
         calendar.handleNextMonth = origNext;
@@ -10523,7 +10524,7 @@ function runFullTest(mobileView) {
           composed: true
         }));
         await elementUpdated(el);
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
         await elementUpdated(el);
 
         await expect(el.dropdown.isPopoverVisible).to.be.false;
@@ -10550,7 +10551,7 @@ function runFullTest(mobileView) {
           composed: true
         }));
         await elementUpdated(el);
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await doubleRaf();
         await elementUpdated(el);
 
         await expect(el.dropdown.isPopoverVisible).to.be.false;

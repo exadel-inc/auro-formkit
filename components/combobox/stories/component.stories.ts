@@ -8,6 +8,7 @@ import '../../menu/src/registered';
 import '../src/registered';
 import '@aurodesignsystem/auro-dialog';
 import '@aurodesignsystem/auro-drawer';
+import { doubleRaf } from '@aurodesignsystem/utils';
 
 const meta: Meta = {
   component: 'auro-combobox',
@@ -379,7 +380,7 @@ export const ComboboxArrowKeysIgnoredWhenClearBtnFocused: Story = {
     // this, the rAF can steal focus from nativeBtn after we set it, making
     // the isClearBtnFocused guard return false on cloud/CI runners where the
     // rAF fires slightly later than the 20 ms waitUntil poll interval.
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await doubleRaf();
 
     // Focus the native button inside the clear button's shadow DOM.
     // The clear button is hidden (width:0/opacity:0) unless the wrapper has

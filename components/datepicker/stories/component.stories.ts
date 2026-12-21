@@ -7,6 +7,7 @@ import { html } from 'lit-html';
 import '../src/registered';
 import '@aurodesignsystem/auro-dialog';
 import '@aurodesignsystem/auro-drawer';
+import { doubleRaf } from '@aurodesignsystem/utils';
 
 const meta: Meta = {
   component: 'auro-datepicker',
@@ -67,7 +68,7 @@ export const DatepickerBibOpensOnClick: Story = {
     el.inputList[0].click();
     await el.updateComplete;
     await el.dropdown.updateComplete;
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await doubleRaf();
     await wait(100);
     await wait(50);
 

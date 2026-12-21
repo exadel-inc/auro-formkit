@@ -5,6 +5,7 @@ import { useAccessibleIt } from "@aurodesignsystem/auro-library/scripts/test-plu
 import designTokens from '@aurodesignsystem/design-tokens/dist/legacy/auro-classic/JSONVariablesFlat.json' with { type: 'json' };
 import "../src/registered.js";
 import { expectPopoverShown, expectPopoverHidden } from './testFunctions.js';
+import { doubleRaf } from '@aurodesignsystem/utils';
 
 const mobileBreakpointWidth = parseInt(designTokens['ds-grid-breakpoint-sm'], 10) - 1;
 
@@ -887,7 +888,7 @@ function runFullTest(mobileView) {
         await expectPopoverShown(el);
 
         // Wait for the initial focus move into the bib
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        await doubleRaf();
 
         // Tab should cycle through bib elements — dispatch Tab keydown
         el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, composed: true }));
@@ -925,7 +926,7 @@ function runFullTest(mobileView) {
         await expectPopoverShown(el);
 
         // Wait for initial focus into the bib
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        await doubleRaf();
 
         // Shift+Tab should wrap backward within the bib
         el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, composed: true }));
@@ -951,7 +952,7 @@ function runFullTest(mobileView) {
         el.show();
         await elementUpdated(el);
         await expectPopoverShown(el);
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        await doubleRaf();
 
         // Dispatch a non-Tab key — handler should return early without preventing default
         const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true, cancelable: true });
@@ -974,7 +975,7 @@ function runFullTest(mobileView) {
         el.show();
         await elementUpdated(el);
         await expectPopoverShown(el);
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        await doubleRaf();
 
         // Tab with no focusable elements — handler returns early, default is not prevented
         const event = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, composed: true, cancelable: true });
@@ -998,7 +999,7 @@ function runFullTest(mobileView) {
         el.show();
         await elementUpdated(el);
         await expectPopoverShown(el);
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        await doubleRaf();
 
         // Focus the only button, then Tab — nextIdx wraps from 1 → 0
         el.querySelector('#only').focus();
@@ -1150,7 +1151,7 @@ function runFullTest(mobileView) {
         el.show();
         await elementUpdated(el);
         await expectPopoverShown(el);
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        await doubleRaf();
 
         const btn1 = el.querySelector('#bib1');
         const btn2 = el.querySelector('#bib2');
@@ -1280,7 +1281,7 @@ function runFullTest(mobileView) {
         el.show();
         await elementUpdated(el);
         await expectPopoverShown(el);
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        await doubleRaf();
 
         // Focus trigger — not in bib focusables, so idx === -1
         el.querySelector('#trig').focus();
@@ -1344,7 +1345,7 @@ function runFullTest(mobileView) {
         el.show();
         await elementUpdated(el);
         await expectPopoverShown(el);
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        await doubleRaf();
 
         const btn1 = el.querySelector('#bib1');
         const btn2 = el.querySelector('#bib2');
