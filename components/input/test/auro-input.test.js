@@ -1340,6 +1340,18 @@ function runFullTest(mobileView) {
         expect(el.getAttribute('validity')).to.equal('valid');
       });
 
+      it('should ignore an invalid pattern and keep the value, like a native input', async () => {
+        const el = await fixture(html`
+          <auro-input value="abc" pattern="[a-zA-Z0-9]{9, 25}"></auro-input>
+        `);
+
+        el.validate(true);
+        await elementUpdated(el);
+
+        expect(el.shadowRoot.querySelector('input').value).to.equal('abc');
+        expect(el.getAttribute('validity')).to.equal('valid');
+      });
+
     });
 
     describe('placeholder', () => {

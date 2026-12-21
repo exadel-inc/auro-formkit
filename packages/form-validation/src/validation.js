@@ -72,7 +72,16 @@ export default class AuroFormValidation {
         ],
         pattern: [
           {
-            check: (e) => e.pattern && !new RegExp(`^${e.pattern}$`, 'u').test(e.value),
+            check: (e) => {
+              if (!e.pattern) return false;
+
+              // Like a native input, ignore a pattern that is not a valid regular expression.
+              try {
+                return !new RegExp(`^${e.pattern}$`, 'u').test(e.value);
+              } catch {
+                return false;
+              }
+            },
             validity: 'patternMismatch',
             message: e => e.getAttribute('setCustomValidityPatternMismatch') || e.setCustomValidity || ''
           }
