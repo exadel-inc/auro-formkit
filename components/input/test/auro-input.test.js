@@ -581,6 +581,28 @@ function runFullTest(mobileView) {
         expect(el.inputElement.value).to.equal('12/31/2000');
       });
 
+      it('does not warn "changed outside of mask" when focusing a date input with a preset value', async () => {
+        const el = await fixture(html`<auro-input type="date" format="mm/dd/yyyy"></auro-input>`);
+        el.value = '2000-12-31';
+        await elementUpdated(el);
+        await elementUpdated(el);
+
+        const warnings = [];
+        const origWarn = console.warn;
+        console.warn = (...args) => warnings.push(args.join(' '));
+        try {
+          el.inputElement.focus();
+          el.inputElement.click();
+          await elementUpdated(el);
+        } finally {
+          console.warn = origWarn;
+        }
+
+        expect(el.inputElement.value).to.equal('12/31/2000');
+        expect(el.maskInstance.displayValue).to.equal(el.inputElement.value);
+        expect(warnings.filter((w) => w.includes('changed outside of mask'))).to.have.lengthOf(0);
+      });
+
       // When type=date is set without an explicit format, setCustomHelpTextMessage
       // falls through the typeToI18n list and hits the date branch, wiring the
       // default mm/dd/yyyy validity message. configureDataForType then resolves
