@@ -1359,6 +1359,20 @@ export default class BaseInput extends AuroElement {
   }
 
   /**
+   * Sets the element the input controls, such as a combobox's list of options.
+   * Uses `ariaControlsElements`, which works across shadow roots.
+   * Components that contain `auro-input`, such as `auro-combobox`, call it.
+   * @private
+   * @param {HTMLElement|null} element - The element the input controls, or null to clear.
+   * @returns {void}
+   */
+  setControls(element) {
+    if (this.inputElement) {
+      this.inputElement.ariaControlsElements = element ? [element] : null;
+    }
+  }
+
+  /**
    * Sets the option screen readers announce as active while focus stays in the input.
    * Uses `ariaActiveDescendantElement`, which works across shadow roots.
    * Components that contain `auro-input`, such as `auro-combobox`, call it.

@@ -105,7 +105,7 @@ function getOptionLabel(option) {
  *
  * @slot - The `<auro-menu>` that holds the options. {@requiredWhen always} {@category ui}
  * @slot {HTMLSlotElement} optionalLabel - Text shown after the label when `required` isn't set, such as a translated "(optional)". Defaults to "(optional)". {@relevantWhen !required} {@category ui}
- * @slot ariaLabel.input.clear - Text screen readers announce for the clear button, such as "Clear destination". The combobox has no default text, so without it the clear button has no accessible name. In the fullscreen bib, the clear button currently uses "Clear Input" instead. {@requiredWhen always} {@category a11y}
+ * @slot ariaLabel.input.clear - Text screen readers announce for the clear button, such as "Clear destination". Defaults to "Clear Input". {@requiredWhen always} {@category a11y}
  * @slot ariaLabel.bib.close - Text screen readers announce for the close button in the fullscreen bib, such as "Close destination list". Defaults to "Close". {@requiredWhen always} {@category a11y}
  * @slot bib.fullscreen.headline - Headline shown above the options in the fullscreen bib, such as "Choose a destination". {@requiredWhen always} {@category ui}
  * @slot label - Label that names the combobox. Screen readers announce it as the name of the input and of the fullscreen dialog. {@requiredWhen always} {@category ui}
@@ -200,7 +200,6 @@ export class AuroCombobox extends AuroElement {
     this.helpTextTag = versioning.generateTag('auro-formkit-input-helptext', formkitVersion, AuroHelpText);
 
     this.availableOptions = [];
-    this.dropdownId = undefined;
     this.dropdownOpen = false;
     this._inFullscreenTransition = false;
     this.errorMessage = null;
@@ -339,16 +338,6 @@ export class AuroCombobox extends AuroElement {
       disabled: {
         type: Boolean,
         reflect: true
-      },
-
-      /**
-       * Holds the dropdown's ID, which the trigger input uses for `aria-controls`.
-       * @private
-       */
-      dropdownId: {
-        type: String,
-        reflect: false,
-        attribute: false
       },
 
       /**
@@ -1141,11 +1130,6 @@ export class AuroCombobox extends AuroElement {
     // manages its own focus via setClearBtnFocus / setInputFocus / keyboard strategy.
     this.dropdown.noFocusRestoreOnClose = true;
 
-    // Listen for the ID to be added to the dropdown so we can capture it and use it for accessibility.
-    this.dropdown.addEventListener('auroDropdown-idAdded', (event) => {
-      this.dropdownId = event.detail.id;
-    });
-
     // Listen for the dropdown to be shown or hidden
     this.dropdown.addEventListener("auroDropdown-toggled", (ev) => {
       this.dropdownOpen = ev.detail.expanded;
@@ -1154,6 +1138,7 @@ export class AuroCombobox extends AuroElement {
       // Clear aria-activedescendant when dropdown closes
       if (!this.dropdownOpen && this.input) {
         this.input.setActiveDescendant(null);
+        this.inputInBib.setActiveDescendant(null);
 
         // Restore pointer events on the menu in case they were disabled
         // during fullscreen open to prevent touch pass-through.
@@ -1175,11 +1160,6 @@ export class AuroCombobox extends AuroElement {
       }
 
       if (this.dropdownOpen) {
-        // Suppress or restore dialog semantics based on mode.
-        // On desktop, VoiceOver verbosely announces "listbox inside of a dialog"
-        // which is disruptive for combobox usage. Fullscreen needs dialog semantics.
-        this.updateBibDialogRole();
-
         if (this.dropdown.isBibFullscreen) {
           // Guard against spurious validation during the focus transition
           // from trigger to bib input. Setting trigger.inert = true removes
@@ -1262,7 +1242,6 @@ export class AuroCombobox extends AuroElement {
     this.dropdown.addEventListener('auroDropdown-strategy-change', () => {
       // event when the strategy(bib mode) is changed between fullscreen and floating
       this.updateMenuShapeSize();
-      this.updateBibDialogRole();
 
       // When switching to fullscreen while open, hide trigger from assistive technology
       if (this.dropdown.isBibFullscreen && this.dropdown.isPopoverVisible) {
@@ -1359,22 +1338,6 @@ export class AuroCombobox extends AuroElement {
   }
 
   /**
-   * Suppresses or restores dialog semantics on the bib's dialog element.
-   * On desktop (non-fullscreen), VoiceOver verbosely announces "listbox inside
-   * of a dialog" which disrupts combobox usage. Setting `role="presentation"`
-   * suppresses this. In fullscreen mode, dialog semantics are restored.
-   * @private
-   */
-  updateBibDialogRole() {
-    const bibEl = this.dropdown.bibElement && this.dropdown.bibElement.value;
-    if (!bibEl) {
-      return;
-    }
-
-    bibEl.dialogRole = this.dropdown.isBibFullscreen ? undefined : 'presentation';
-  }
-
-  /**
    * Sets the menu's `size` and `shape`: `md` and `box` in the fullscreen bib, otherwise based on `this.layout`.
    * @private
    */
@@ -1449,6 +1412,21 @@ export class AuroCombobox extends AuroElement {
     } else {
       this.menu.setAttribute('nocheckmark', '');
     }
+
+    // Name the listbox after the combobox label, as select does
+    const labelText = this.querySelector('[slot="label"]')?.textContent.trim();
+    if (labelText) {
+      this.menu.setAttribute('aria-label', labelText);
+    }
+
+    // Point both inputs' aria-controls at the listbox. Element references
+    // work across shadow roots, where ID references don't.
+    [
+      this.input,
+      this.inputInBib
+    ].forEach((input) => {
+      input.updateComplete.then(() => input.setControls(this.menu));
+    });
 
     // Handle menu option selection
     this.menu.addEventListener('auroMenu-selectedOption', (evt) => {
@@ -1562,6 +1540,7 @@ export class AuroCombobox extends AuroElement {
         this.updateComplete.then(() => {
           if (this.input && this.optionActive === targetOption) {
             this.input.setActiveDescendant(targetOption);
+            this.inputInBib.setActiveDescendant(targetOption);
           }
         });
       }
@@ -2341,7 +2320,6 @@ export class AuroCombobox extends AuroElement {
               appearance="${this.onDark ? 'inverse' : this.appearance}"
               .a11yActivedescendant="${this.dropdownOpen && this.optionActive ? this.optionActive.id : undefined}"
               .a11yExpanded="${this.dropdownOpen}"
-              .a11yControls="${this.dropdownId}"
               .autocomplete="${this.autocomplete}"
               .inputmode="${this.inputmode}"
               .placeholder="${this.placeholder}"
@@ -2361,7 +2339,7 @@ export class AuroCombobox extends AuroElement {
               shape="${this.shape}"
               size="${this.size}"
               slot="trigger">
-              <slot name="ariaLabel.input.clear" slot="ariaLabel.clear" @slotchange="${this.handleSlotChange}"></slot>
+              <slot name="ariaLabel.input.clear" slot="ariaLabel.clear" @slotchange="${this.handleSlotChange}">Clear Input</slot>
               <slot name="label" slot="label" @slotchange="${this.handleSlotChange}"></slot>
               <slot name="optionalLabel" slot="optionalLabel" @slotchange="${this.handleSlotChange}"> (optional)</slot>
               <slot name="displayValue" slot="displayValue"></slot>
@@ -2375,8 +2353,6 @@ export class AuroCombobox extends AuroElement {
               id="inputInBib"
               ?autofocus="${this.dropdownOpen && this.dropdown?.isBibFullscreen}"
               @input="${this.handleInputValueChange}"
-              .a11yActivedescendant="${this.dropdownOpen && this.optionActive ? this.optionActive.id : undefined}"
-              .a11yControls=${`${this.dropdownId}-floater-bib`}
               .autocomplete="${this.autocomplete}"
               .format="${this.format}"
               .inputmode="${this.inputmode}"

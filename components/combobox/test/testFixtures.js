@@ -28,6 +28,7 @@ export async function persistInputFixture(mobileView) {
   return fixture(html`
   <auro-combobox required persistInput>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
       <auro-menuoption value="Oranges" id="option-1">Oranges</auro-menuoption>
@@ -56,6 +57,7 @@ export async function shiftTabFixture(mobileView) {
   return fixture(html`
   <auro-combobox>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="Apples" id="sh-option-0">Apples</auro-menuoption>
       <auro-menuoption value="Oranges" id="sh-option-1">Oranges</auro-menuoption>
@@ -85,6 +87,7 @@ export async function shiftTabDisabledFirstFixture(mobileView) {
   return fixture(html`
   <auro-combobox>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="Apples" id="sh-dis-option-0" disabled>Apples</auro-menuoption>
       <auro-menuoption value="Oranges" id="sh-dis-option-1">Oranges</auro-menuoption>
@@ -114,6 +117,7 @@ export async function defaultFixture(mobileView) {
   return fixture(html`
   <auro-combobox>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
       <auro-menuoption value="Oranges" id="option-1">Oranges</auro-menuoption>
@@ -142,6 +146,7 @@ export async function duplicateValueFixture(mobileView) {
   return fixture(html`
   <auro-combobox>
     <span slot="label">Airport</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="SEA" id="dup-option-0">Seattle-Tacoma (SEA)</auro-menuoption>
       <auro-menuoption value="SEA" id="dup-option-1">Seattle Paine Field (PAE)</auro-menuoption>
@@ -171,6 +176,7 @@ export async function disabledOptionFixture(mobileView) {
   return fixture(html`
   <auro-combobox>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
       <auro-menuoption value="Oranges" id="option-1" disabled>Oranges</auro-menuoption>
@@ -199,6 +205,7 @@ export async function presetDisabledValueFixture(mobileView) {
   return fixture(html`
   <auro-combobox value="Oranges">
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
       <auro-menuoption value="Oranges" id="option-1" disabled>Oranges</auro-menuoption>
@@ -228,6 +235,7 @@ export async function nestedMenuFixture(mobileView) {
   return fixture(html`
   <auro-combobox>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="option 1" id="nested-option-0">option 1</auro-menuoption>
       <auro-menu>
@@ -260,6 +268,7 @@ export async function presetValueFixture(mobileView) {
   return fixture(html`
     <auro-combobox value="Apples">
       <span slot="label">Name</span>
+      <span slot="bib.fullscreen.headline">Bib Headline</span>
       <auro-menu>
         <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
         <auro-menuoption value="Oranges" id="option-1">Oranges</auro-menuoption>
@@ -288,6 +297,7 @@ export async function checkmarkFixture(mobileView) {
   return fixture(html`
   <auro-combobox checkmark>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
       <auro-menuoption value="Oranges" id="option-1">Oranges</auro-menuoption>
@@ -317,6 +327,7 @@ export async function suggestFixture(mobileView) {
   return fixture(html`
   <auro-combobox>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
       <auro-menuoption value="Oranges" suggest="Apples" id="option-1">Oranges</auro-menuoption>
@@ -345,6 +356,7 @@ export async function requiredFixture(mobileView) {
   return fixture(html`
   <auro-combobox required>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
       <auro-menuoption value="Oranges" id="option-1">Oranges</auro-menuoption>
@@ -373,6 +385,7 @@ export async function noMatchFixture(mobileView) {
   return fixture(html`
   <auro-combobox>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
       <auro-menuoption value="Oranges" id="option-1">Oranges</auro-menuoption>
@@ -402,6 +415,7 @@ export async function persistentFixture(mobileView) {
   return fixture(html`
   <auro-combobox>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
       <auro-menuoption value="Oranges" id="option-1">Oranges</auro-menuoption>
@@ -431,6 +445,7 @@ export async function filterFixture(mobileView) {
   return fixture(html`
     <auro-combobox behavior="filter" setCustomValidityValueMissingFilter="filter error">
       <span slot="label">Name</span>
+      <span slot="bib.fullscreen.headline">Bib Headline</span>
       <auro-menu>
         <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
         <auro-menuoption value="Oranges" id="option-1">Oranges</auro-menuoption>
@@ -455,6 +470,7 @@ export async function requiredFilterBehaviorFixture(mobileView) {
   return fixture(html`
     <auro-combobox behavior="filter" required>
       <span slot="label">Name</span>
+      <span slot="bib.fullscreen.headline">Bib Headline</span>
       <auro-menu>
         <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
         <auro-menuoption value="Oranges" id="option-1">Oranges</auro-menuoption>
@@ -484,6 +500,7 @@ export async function customEventFixture(mobileView) {
   return fixture(html`
   <auro-combobox>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption event="mycustomevent">Add new fruit</auro-menuoption>
     </auro-menu>
@@ -511,6 +528,7 @@ export async function noFilterFixture(mobileView) {
   return fixture(html`
   <auro-combobox noFilter>
     <span slot="label">Name</span>
+    <span slot="bib.fullscreen.headline">Bib Headline</span>
     <auro-menu>
       <auro-menuoption value="Apples" id="option-0">Apples</auro-menuoption>
       <auro-menuoption value="Oranges" id="option-1">Oranges</auro-menuoption>
@@ -526,6 +544,7 @@ export async function inDialogFixture() {
       <div slot="content">
         <auro-combobox>
           <span slot="label">Name</span>
+          <span slot="bib.fullscreen.headline">Bib Headline</span>
           <auro-menu>
             <auro-menuoption value="Apples">Apples</auro-menuoption>
             <auro-menuoption value="Oranges">Oranges</auro-menuoption>
@@ -543,6 +562,7 @@ export async function inDrawerFixture() {
       <div slot="content">
         <auro-combobox>
           <span slot="label">Name</span>
+          <span slot="bib.fullscreen.headline">Bib Headline</span>
           <auro-menu>
             <auro-menuoption value="Apples">Apples</auro-menuoption>
             <auro-menuoption value="Oranges">Oranges</auro-menuoption>
@@ -574,6 +594,7 @@ export async function swapFixture(mobileView) {
   <div>
     <auro-combobox id="left">
       <span slot="label">Left</span>
+      <span slot="bib.fullscreen.headline">Bib Headline</span>
       <auro-menu>
         <auro-menuoption value="Apples">Apples</auro-menuoption>
         <auro-menuoption value="Oranges">Oranges</auro-menuoption>
@@ -582,6 +603,7 @@ export async function swapFixture(mobileView) {
     </auro-combobox>
     <auro-combobox id="right">
       <span slot="label">Right</span>
+      <span slot="bib.fullscreen.headline">Bib Headline</span>
       <auro-menu>
         <auro-menuoption value="Apples">Apples</auro-menuoption>
         <auro-menuoption value="Oranges">Oranges</auro-menuoption>
