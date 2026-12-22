@@ -137,6 +137,9 @@ export class UtilitiesCalendarRender {
       firstMonthDate = dateFormatter.stringToDateInstance(start);
     } else if (min) {
       firstMonthDate = dateFormatter.stringToDateInstance(min);
+    } else if (elem.maxDateObject && elem.maxDateObject < firstMonthDate) {
+      // When maxDate is before today, start at the maxDate month so selectable dates are shown.
+      firstMonthDate = elem.maxDateObject;
     }
 
     // sets to the first day of the month

@@ -1694,6 +1694,30 @@ function runFullTest(mobileView) {
         await expect(el.maxDateObject).to.be.undefined;
       });
 
+      // Verify the fullscreen calendar opens on the maxDate month when maxDate is before today.
+      it('should open the fullscreen calendar on the maxDate month when maxDate is before today', async () => {
+        await setViewport({
+          width: mobileBreakpointWidth,
+          height: 800
+        });
+
+        const el = await fixture(html`
+          <auro-datepicker maxDate="2023-03-25"></auro-datepicker>
+        `);
+
+        const dropdown = el.shadowRoot.querySelector('[auro-dropdown]');
+        const calendar = el.shadowRoot.querySelector('auro-formkit-calendar');
+
+        await dropdown.querySelector('[auro-input]').click();
+        await expect(dropdown.isPopoverVisible).to.be.true;
+        await elementUpdated(calendar.shadowRoot);
+        await nextFrame();
+
+        await expect(calendar.isFullscreen).to.be.true;
+        await expect(calendar.firstRenderedMonth.getFullYear()).to.equal(2023);
+        await expect(calendar.firstRenderedMonth.getMonth()).to.equal(2);
+      });
+
       // Verify the 'maxDate' property respects maxDate setting when range is false.
       it('should respect maxDate setting when range is false', async () => {
         const el = await fixture(html`
@@ -8491,6 +8515,23 @@ function runFullTest(mobileView) {
       // centralDate should have been reset to today (first of the month)
       expect(el.centralDate).to.not.be.undefined;
       expect(el.centralDate).to.not.be.null;
+    });
+
+    // Dropdown toggled: falls back to the maxDate month when centralDate is unset and maxDate is before today.
+    it('dropdown toggled: falls back to the maxDate month when maxDate is before today', async () => {
+      const el = await fixture(html`
+        <auro-datepicker maxDate="2023-03-25"></auro-datepicker>
+      `);
+      await elementUpdated(el);
+
+      el.centralDate = undefined;
+      await elementUpdated(el);
+
+      el.showBib();
+      await elementUpdated(el);
+      await nextFrame();
+
+      expect(el.centralDate).to.equal('2023-03-01');
     });
 
     // FocusActiveCellWhenReady retries when no cell becomes active.
