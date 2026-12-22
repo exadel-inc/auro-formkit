@@ -1367,14 +1367,15 @@ export class AuroDatePicker extends AuroElement {
         // On open, reset the visible month to a predictable source rather than
         // whichever month the user last navigated to. Route through updateCentralDate
         // so centralDate stays first-of-month.
-        // Priority: calendarFocusDate (when valid) -> value (when set) -> today (when neither is set).
+        // Priority: calendarFocusDate (when valid) -> value (when set) -> today, or maxDate when it is before today (when neither is set).
         // Respect consumer-provided centralDate/calendarStartDate/minDate when neither calendarFocusDate nor value is set.
         if (this.calendarFocusDate && dateFormatter.isValidDate(this.calendarFocusDate)) {
           this.calendarRenderUtil.updateCentralDate(this, this.calendarFocusDateObject);
         } else if (this.valueObject) {
           this.calendarRenderUtil.updateCentralDate(this, this.value);
         } else if (!this.centralDate && !this.calendarStartDate && !this.minDate) {
-          this.calendarRenderUtil.updateCentralDate(this, new Date());
+          const today = new Date();
+          this.calendarRenderUtil.updateCentralDate(this, this.maxDateObject && this.maxDateObject < today ? this.maxDateObject : today);
         }
       }
 

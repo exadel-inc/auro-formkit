@@ -217,7 +217,7 @@ export class AuroCalendar extends RangeDatepicker {
       },
 
       /**
-       * Sets the date whose month the calendar shows, as an ISO date string such as `2025-04-01`. The fullscreen calendar instead starts at `calendarStartDate` on `auro-datepicker`, or else at `minDate` or the current month.
+       * Sets the date whose month the calendar shows, as an ISO date string such as `2025-04-01`. The fullscreen calendar instead starts at `calendarStartDate` on `auro-datepicker`, or else at `minDate`, or at the current month (the `maxDate` month when `maxDate` is earlier).
        */
       centralDate: {
         type: String,
